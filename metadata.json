@@ -1,0 +1,6 @@
+{
+  "name": "Tiny Ride — 3D RC Stunt Game & Android APK Studio",
+  "description": "Playable 3D miniature RC stunt runner across hollow log, giant onion garden, and bamboo rapids biomes with mobile touch controls and a no-PC Android 13+ Kotlin Jetpack Compose MVVM + Filament Vulkan APK guide.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
