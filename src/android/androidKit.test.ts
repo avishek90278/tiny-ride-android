@@ -46,3 +46,36 @@ test('Android kit ships Play Store AAB workflow, AdMob manager, app-ads.txt, and
   assert.ok(privacy && privacy.content.includes('Privacy Policy'));
   assert.equal(BANGLADESH_PUBLISH_TRACKS.length, 3);
 });
+
+test('workspace contains real .github/workflows/build-apk.yml and android/ Gradle project ready for GitHub Actions', async () => {
+  const { readFileSync, existsSync } = await import('node:fs');
+  const workflowPath = '.github/workflows/build-apk.yml';
+  assert.ok(existsSync(workflowPath), 'missing .github/workflows/build-apk.yml');
+  const workflow = readFileSync(workflowPath, 'utf8');
+  assert.ok(workflow.includes('workflow_dispatch'));
+  assert.ok(workflow.includes('working-directory: android'));
+  assert.ok(workflow.includes('gradle assembleDebug'));
+  assert.ok(workflow.includes('gradle assembleRelease bundleRelease'));
+
+  const requiredFiles = [
+    'android/gradle.properties',
+    'android/settings.gradle.kts',
+    'android/build.gradle.kts',
+    'android/app/build.gradle.kts',
+    'android/app/proguard-rules.pro',
+    'android/app/src/main/AndroidManifest.xml',
+    'android/app/src/main/res/drawable/ic_launcher.xml',
+    'android/app/src/main/java/com/tinyride/game/MainActivity.kt',
+    'android/app/src/main/java/com/tinyride/game/ads/AdMobManager.kt',
+    'android/app/src/main/java/com/tinyride/game/viewmodel/GameViewModel.kt',
+    'android/app/src/main/java/com/tinyride/game/engine/FilamentVulkanRenderer.kt',
+    'android/app/src/main/java/com/tinyride/game/ui/TinyRideScreen.kt',
+    'docs/app-ads.txt',
+    'docs/privacy-policy.html',
+  ];
+
+  for (const file of requiredFiles) {
+    assert.ok(existsSync(file), `missing required Android build file: ${file}`);
+  }
+});
+

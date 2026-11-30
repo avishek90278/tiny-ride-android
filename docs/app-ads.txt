@@ -1,0 +1,9 @@
+# Replace pub-0000000000000000 below with your real AdMob Publisher ID
+# (Find it in AdMob -> Settings -> Account Information -> Publisher ID)
+#
+# Host this file free on GitHub Pages at:
+# https://<your-github-username>.github.io/app-ads.txt
+# Then paste https://<your-github-username>.github.io as your Developer Website
+# in Google Play Console, Samsung Galaxy Store, or Amazon Appstore.
+
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

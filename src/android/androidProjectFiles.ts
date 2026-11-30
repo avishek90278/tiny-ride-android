@@ -46,10 +46,10 @@ jobs:
       - name: Set up Android SDK 35 (2025/2026 Play Store Target)
         uses: android-actions/setup-android@v3
 
-      - name: Setup Gradle 8.7
+      - name: Setup Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.7'
+          gradle-version: '8.9'
 
       - name: Decode Release Keystore (Optional — for Play Store / Free Stores)
         if: \${{ secrets.KEYSTORE_BASE64 != '' }}
@@ -360,14 +360,43 @@ include(":app")
 `,
   },
   {
+    id: 'gradle-properties',
+    path: 'gradle.properties',
+    label: 'Gradle Properties (AndroidX Enabled)',
+    category: 'gradle',
+    language: 'text',
+    summary: 'Enables AndroidX (required by Compose, DataStore, and AdMob) and configures Gradle JVM memory for cloud builds.',
+    content: `org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+android.useAndroidX=true
+android.nonTransitiveRClass=true
+kotlin.code.style=official
+`,
+  },
+  {
+    id: 'proguard-rules',
+    path: 'app/proguard-rules.pro',
+    label: 'ProGuard Keep Rules (Filament & AdMob)',
+    category: 'gradle',
+    language: 'text',
+    summary: 'Prevents R8 release minification from stripping Filament Vulkan JNI or Google AdMob classes.',
+    content: `# Keep Google Filament JNI bindings intact for release builds
+-keep class com.google.android.filament.** { *; }
+-dontwarn com.google.android.filament.**
+
+# Keep Google Mobile Ads & UMP consent classes
+-keep class com.google.android.gms.ads.** { *; }
+-keep class com.google.android.ump.** { *; }
+`,
+  },
+  {
     id: 'root-gradle',
     path: 'build.gradle.kts',
     label: 'Root Build Script',
     category: 'gradle',
     language: 'kotlin',
-    summary: 'Configures Android Gradle Plugin 8.5, Kotlin 2.0, and the Compose Compiler Gradle plugin.',
+    summary: 'Configures Android Gradle Plugin 8.6.1, Kotlin 2.0.21, and the Compose Compiler Gradle plugin.',
     content: `plugins {
-    id("com.android.application") version "8.5.2" apply false
+    id("com.android.application") version "8.6.1" apply false
     id("org.jetbrains.kotlin.android") version "2.0.21" apply false
     id("org.jetbrains.kotlin.plugin.compose") version "2.0.21" apply false
 }
