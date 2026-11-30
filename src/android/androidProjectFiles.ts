@@ -52,10 +52,15 @@ jobs:
           gradle-version: '8.9'
 
       - name: Decode Release Keystore (Optional — for Play Store / Free Stores)
-        if: \${{ secrets.KEYSTORE_BASE64 != '' }}
+        env:
+          KEYSTORE_BASE64: \${{ secrets.KEYSTORE_BASE64 }}
         run: |
-          echo "\${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > app/release.keystore
-          echo "TINYRIDE_KEYSTORE_PATH=\$(pwd)/app/release.keystore" >> \$GITHUB_ENV
+          if [ -n "\$KEYSTORE_BASE64" ]; then
+            echo "\$KEYSTORE_BASE64" | base64 --decode > app/release.keystore
+            echo "TINYRIDE_KEYSTORE_PATH=\$(pwd)/app/release.keystore" >> "\$GITHUB_ENV"
+          else
+            echo "No release keystore secret configured — building debug-signed APK & AAB."
+          fi
 
       - name: Build Debug APK (Direct Phone Install)
         run: gradle assembleDebug --stacktrace

@@ -56,6 +56,10 @@ test('workspace contains real .github/workflows/build-apk.yml and android/ Gradl
   assert.ok(workflow.includes('working-directory: android'));
   assert.ok(workflow.includes('gradle assembleDebug'));
   assert.ok(workflow.includes('gradle assembleRelease bundleRelease'));
+  assert.ok(
+    !/^\s*if:.*secrets\./m.test(workflow),
+    'GitHub Actions forbids referencing secrets.* inside step if: conditions'
+  );
 
   const requiredFiles = [
     'android/gradle.properties',

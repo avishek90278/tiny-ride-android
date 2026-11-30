@@ -23,11 +23,13 @@ android {
         }
     }
 
+    val keystorePath = System.getenv("TINYRIDE_KEYSTORE_PATH")
+    val hasReleaseKey = !keystorePath.isNullOrBlank()
+
     signingConfigs {
-        create("release") {
-            val keystorePath = System.getenv("TINYRIDE_KEYSTORE_PATH")
-            if (!keystorePath.isNullOrBlank()) {
-                storeFile = file(keystorePath)
+        if (hasReleaseKey) {
+            create("release") {
+                storeFile = file(keystorePath!!)
                 storePassword = System.getenv("KEYSTORE_PASSWORD")
                 keyAlias = System.getenv("KEY_ALIAS")
                 keyPassword = System.getenv("KEY_PASSWORD")
@@ -39,7 +41,6 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            val hasReleaseKey = !System.getenv("TINYRIDE_KEYSTORE_PATH").isNullOrBlank()
             signingConfig = if (hasReleaseKey) {
                 signingConfigs.getByName("release")
             } else {

@@ -64,7 +64,7 @@ class FilamentVulkanRenderer(
         view.scene = scene
         view.camera = camera
         view.isPostProcessingEnabled = true
-        view.dynamicResolutionOptions = View.DynamicResolutionOptions().apply {
+        view.dynamicResolutionOptions = view.dynamicResolutionOptions.apply {
             enabled = true
             minScale = 0.75f
             maxScale = 1.0f
