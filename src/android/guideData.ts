@@ -171,16 +171,16 @@ export interface PublishTrackOption {
 export const BANGLADESH_PUBLISH_TRACKS: PublishTrackOption[] = [
   {
     id: 'direct-phone',
-    badge: 'Fastest · Today',
-    title: 'Install Directly on Your Phone (No Store Needed)',
+    badge: 'Easiest · 10 Seconds · No GitHub',
+    title: '1-Tap Install on Your Phone Right Now (PWA + PWABuilder)',
     cost: '$0 (Free)',
-    format: 'app-debug.apk',
-    admobSupported: 'Test Ads Only (no revenue until published on a store)',
-    bestFor: 'Playing on your own phone right now and sharing with friends',
+    format: 'Instant Offline App + PWABuilder APK/AAB',
+    admobSupported: 'Play offline now · Convert to Play Store APK/AAB free on pwabuilder.com',
+    bestFor: 'Installing the full 3D Multiverse game on your phone today with ZERO GitHub billing issues',
     steps: [
-      'Download the Android Kit ZIP from this studio and upload it to a free GitHub repo.',
-      'Run the included GitHub Actions workflow — wait ~3 minutes.',
-      'Download the TinyRide-Android13-120fps-APK artifact on your phone and tap app-debug.apk to install.',
+      'Open this game’s Shared Web URL directly in Google Chrome on your Android phone.',
+      'Tap "Install App" on the Title screen (or Chrome ⋮ menu -> Install app) — installs with its own icon, fullscreen, and works offline!',
+      'Need a real .apk / .aab file without GitHub Actions? Paste your live game URL into pwabuilder.com (free by Microsoft) to download a signed Android APK & Play Store AAB in 1 click, OR use codemagic.io (500 free cloud build min/mo, no GitHub billing lock).',
     ],
   },
   {

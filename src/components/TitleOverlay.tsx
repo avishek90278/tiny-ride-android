@@ -1,5 +1,6 @@
 import { BIOME_CONFIGS, BIOME_ORDER, VEHICLE_CONFIGS, VEHICLE_ORDER } from '../game/trackLogic';
 import type { BiomeId, GraphicsQuality, VehicleId } from '../game/types';
+import { OfflineIndicator, PWAInstallButton } from './PWAInstallButton';
 import { CoinIcon, TinyRideEmblem } from './TinyRideEmblem';
 
 const QUALITY_LABELS: Record<GraphicsQuality, string> = {
@@ -90,8 +91,10 @@ export function TitleOverlay({
           >
             {gyroEnabled ? 'Gyro On' : 'Gyro Off'}
           </button>
+          <PWAInstallButton compact />
         </div>
       </div>
+      <OfflineIndicator />
 
       {/* Bottom anchor keeps center 3D RC vehicle live turntable completely unobstructed */}
       <div className="pointer-events-auto mx-auto flex w-full max-w-lg flex-col items-center gap-2 pb-1">

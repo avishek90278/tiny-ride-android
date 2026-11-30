@@ -20,6 +20,7 @@ import {
   FRAME_BUDGETS,
   STACK_COMPARISON,
 } from '../android/guideData';
+import { PWAInstallButton } from './PWAInstallButton';
 
 type StudioTab = 'publish' | 'roadmap' | 'architecture' | 'code';
 
@@ -167,21 +168,24 @@ export function AndroidStudioModal({
           })}
         </div>
 
-        <button
-          type="button"
-          onClick={handleDownloadProjectZip}
-          disabled={zipStatus === 'building'}
-          className="flex min-h-[44px] items-center gap-2 rounded-xl bg-[#F5B82E] px-4 py-2 text-sm font-bold text-[#090D19] transition-colors hover:bg-[#FFC745] disabled:opacity-60 whitespace-nowrap"
-        >
-          {zipStatus === 'done' ? <Check className="h-4 w-4" /> : <Download className="h-4 w-4" />}
-          <span>
-            {zipStatus === 'building'
-              ? 'Packaging ZIP...'
-              : zipStatus === 'done'
-                ? 'ZIP Downloaded'
-                : 'Download APK + AdMob Kit'}
-          </span>
-        </button>
+        <div className="flex items-center gap-2">
+          <PWAInstallButton />
+          <button
+            type="button"
+            onClick={handleDownloadProjectZip}
+            disabled={zipStatus === 'building'}
+            className="flex min-h-[44px] items-center gap-2 rounded-xl bg-[#F5B82E] px-4 py-2 text-sm font-bold text-[#090D19] transition-colors hover:bg-[#FFC745] disabled:opacity-60 whitespace-nowrap"
+          >
+            {zipStatus === 'done' ? <Check className="h-4 w-4" /> : <Download className="h-4 w-4" />}
+            <span>
+              {zipStatus === 'building'
+                ? 'Packaging ZIP...'
+                : zipStatus === 'done'
+                  ? 'ZIP Downloaded'
+                  : 'Download APK + AdMob Kit'}
+            </span>
+          </button>
+        </div>
       </header>
 
       {/* Scrollable Studio Workspace */}
